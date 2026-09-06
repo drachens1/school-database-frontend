@@ -2908,9 +2908,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "school-database-common"
+version = "0.1.0"
+dependencies = [
+ "serde",
+]
+
+[[package]]
 name = "school-database-frontend"
 version = "0.1.0"
 dependencies = [
+ "school-database-common",
  "serde",
  "serde_json",
  "tauri",

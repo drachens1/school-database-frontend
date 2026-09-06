@@ -13,6 +13,24 @@
       display = res;
     }
   }
+
+  async function disconnect() {
+    const res = await invoke<any>("disconnect_from_database");
+    if (res) {
+      visible = true;
+      display = "Disconnected successfully"
+    } else {
+      display = res;
+    }
+  }
+
+  async function ping() {
+    const res = await invoke<any>("ping");
+    if (res) {
+      visible = true
+    }
+    display = res
+  }
 </script>
 
 <main class="container">
@@ -21,7 +39,8 @@
     <p>{display}</p>
   {/if}
   <button onclick={connect}>Connect</button>
-
+  <button onclick={disconnect}>Disconnect</button>
+  <button onclick={ping}>Ping</button>
 </main>
 
 <style>
