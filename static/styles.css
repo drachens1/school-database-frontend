@@ -1,0 +1,74 @@
+:root {
+    --bg-colour: #fff;
+    --text-colour: #000;
+    --border-colour: #111;
+    --secondary-bg-colour: #fff;
+    --accent: cyan;
+    --accent-hover: cyan;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-colour);
+    color: var(--text-colour);
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.center {
+  margin: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+}
+
+.row {
+    flex-direction: row;
+}
+
+.login-container {
+    background-color: var(--secondary-bg-colour);
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    gap: 16px;
+}
+
+.forgot-password {
+    font-size: 12px;
+}
+
+.login-input {
+    border: 1px solid var(--bg-colour);
+    padding: 12px;
+    border-radius: 12px;
+}
+
+a {
+    color: var(--text-colour);
+}
+
+button {
+    border-radius: 12px;
+    padding: 12px;
+    cursor: pointer;
+    background-color: var(--accent);
+    border: none;
+}
+
+.button:hover {
+    background-color: var(--accent-hover);
+}
+
+.hollow-btn {
+    border-radius: 12px;
+    padding: 12px;
+    cursor: pointer;
+    border: 1px solid var(--accent);
+    background-color: rgba(0, 0, 0, 0);
+}

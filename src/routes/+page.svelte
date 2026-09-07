@@ -33,7 +33,7 @@
   }
 </script>
 
-<main class="container">
+<main>
   <h1>Welcome to my database</h1>
   {#if visible}
     <p>{display}</p>
@@ -41,6 +41,8 @@
   <button onclick={connect}>Connect</button>
   <button onclick={disconnect}>Disconnect</button>
   <button onclick={ping}>Ping</button>
+
+  <a href="/login">Login</a>
 </main>
 
 <style>
