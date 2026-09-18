@@ -9,6 +9,12 @@ impl CommandResponseParser {
         if text.trim().eq_ignore_ascii_case("pong") {
             return Ok(CommandResponse::Pong)
         }
+        else if text.trim().eq_ignore_ascii_case("authorised") {
+            return Ok(CommandResponse::Authorised)
+        }
+        else if text.trim().eq_ignore_ascii_case("unauthorised") {
+            return Ok(CommandResponse::UnAuthorised)
+        }
 
         Err("Not valid".to_string())
     }

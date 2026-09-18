@@ -107,17 +107,6 @@ form input {
     border: 1px solid var(--border-colour);
 }
 
-.home-btn:hover {
-
-}
-
-.profile-btn {
-
-}
-
-.profile-btn:hover {    
-}
-
 .database-card {
   background-color: var(--secondary-bg-colour);
   border: 1px solid var(--border-colour);

@@ -1,35 +1,30 @@
 use std::sync::Mutex;
-
 use school_database_common::command_response::CommandResponse;
-use tauri::State;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
-
 use crate::accounts_manager::{Account, AccountId, AccountManager};
 use crate::command_response_parser::CommandResponseParser;
 
 #[derive(Default)]
 pub struct DatabaseManager {
-    pub current_database: Mutex<Option<Database>>
+    pub current_database: Option<Database>
 }
 
 impl DatabaseManager {
-    pub fn with_current_database_or<T>(&self, f: impl FnOnce(&Database) -> T, r : impl FnOnce() -> T) -> T {
-        let current_db = self.current_database.lock().unwrap();
-        if let Some(db) = current_db.as_ref() {
-            f(db)
-        } else {
-            r()
-        }
+    pub fn current_database_mut(&mut self) -> Option<&mut Database> {
+        self.current_database.as_mut()
     }
-    
-    pub fn with_current_database_mut_or<T>(&self, f: impl FnOnce(&mut Database) -> T, r : impl FnOnce() -> T) -> T {
-        let mut current_db = self.current_database.lock().unwrap();
-        if let Some(db) = current_db.as_mut() {
-            f(db)
-        } else {
-            r()
-        }
+
+    pub fn current_database(&self) -> Option<&Database> {
+        self.current_database.as_ref()
+    }
+
+    pub fn unset_database(&mut self) {
+        self.current_database = None;
+    }
+
+    pub fn set_database(&mut self, database: Database) {
+        self.current_database = Some(database);
     }
 }
 
@@ -38,7 +33,7 @@ pub struct Database {
     pub account: Option<AccountId>,
 }
 impl Database {
-    pub async fn try_new_login(&self, account: &Account) -> bool {
+    pub async fn try_new_login(&mut self, account: &Account) -> bool {
         let res = self.send_command(&format!("AUTH USER \"{}\" WITH \"{}\";", account.name(), account.password())).await;
         match res {
             Ok(r) => r==CommandResponse::Authorised,
@@ -46,7 +41,7 @@ impl Database {
         }
     }
 
-    pub async fn try_signup(&self, account: &Account) -> bool {
+    pub async fn try_signup(&mut self, account: &Account) -> bool {
         let res = self.send_command(&format!("CREATE USER \"{}\" WITH \"{}\";", account.name(), account.password())).await;
         match res {
             Ok(r) => r==CommandResponse::Authorised,
@@ -54,15 +49,19 @@ impl Database {
         }
     }
 
-    pub async fn try_login(&self, account_manager: &AccountManager) -> bool {
-        if let Some(account_id) = &self.account && let Some(account) = account_manager.get_account(account_id) {
-            self.try_new_login(account).await
+    pub async fn try_login(&mut self, account_manager: &AccountManager) -> bool {
+        if let Some(account_id) = &self.account {
+            if let Some(account) = account_manager.get_account(account_id) {
+                self.try_new_login(account).await
+            } else {
+                false
+            }
         } else {
             false
         }
     }
 
-    pub async fn disable(&self, account_name: &str) -> bool {
+    pub async fn disable(&mut self, account_name: &str) -> bool {
         let res = self.send_command(&format!("DISABLE \"{}\";", account_name)).await;
         match res {
             Ok(r) => r==CommandResponse::Authorised,
@@ -70,8 +69,16 @@ impl Database {
         }
     }
 
-    pub async fn enable(&self, account_name: &str) -> bool {
-        let res = self.send_command(&format!("ENABLE \"{}\";", account_name)).await;
+    pub async fn enable(&mut self, account_name: &str) -> bool {
+        let res = self.send_command(&format!("ENABLE USER \"{}\";", account_name)).await;
+        match res {
+            Ok(r) => r==CommandResponse::Authorised,
+            Err(e) => false,
+        }
+    }
+
+    pub async fn delete(&mut self, account_name: &str) -> bool {
+        let res = self.send_command(&format!("DELETE USER \"{}\";", account_name)).await;
         match res {
             Ok(r) => r==CommandResponse::Authorised,
             Err(e) => false,
@@ -101,7 +108,8 @@ impl Database {
             .expect("Failed to connect");
 
         Ok(Self {
-            stream
+            stream,
+            account: None
         })
     }
 }

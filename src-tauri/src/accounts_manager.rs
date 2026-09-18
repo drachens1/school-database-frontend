@@ -1,23 +1,22 @@
 use std::collections::HashMap;
 
+use serde::{Deserialize, Serialize};
+
 #[derive(Hash, PartialEq, Eq)]
 pub struct AccountId(pub String);
 
+#[derive(Default)]
 pub struct AccountManager {
     accounts: HashMap<AccountId, Account>
 }
 
-impl Default for AccountManager {
-    fn default() -> Self {
-        Self { accounts: Default::default() }
-    }
-}
 impl AccountManager {
     pub fn get_account(&self, account_id: &AccountId) -> Option<&Account> {
         self.accounts.get(account_id)
     }
 }
 
+#[derive(Serialize, Deserialize)]
 pub struct Account {
     name: String,
     password: String,

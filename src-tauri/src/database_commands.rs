@@ -1,37 +1,38 @@
+use crate::{database::Database, system_manager::SystemManager};
 use tauri::State;
 
-use crate::database_manager::DatabaseManager;
-
-
 #[tauri::command]
-pub async fn connect_to_database(state: State<'_, DatabaseManager>) -> Result<String, String> {
-    let mut current_manager = state.current_database.lock().await;
+pub async fn connect_to_database(state: State<'_, SystemManager>) -> Result<String, String> {
+    let mut sys = state.system_managers.lock().await;
 
-    if current_manager.is_none() {
-        *current_manager = Some(Database::connect().await.map_err(|e| format!("Failed to connect to database: {e}"))?)
-    }
+    sys.database_manager.set_database(Database::connect().await.map_err(|e| format!("Failed to connect to database: {e}"))?);
+    
     Ok("Connected".to_string())
 }
 
 #[tauri::command]
-pub async fn disconnect_from_database(state: State<'_, DatabaseManager>) -> Result<String, String> {
-    let mut current_manager = state.current_database.lock().await;
-    
-    current_manager.take();
-    
+pub async fn disconnect_from_database(state: State<'_, SystemManager>) -> Result<String, String> {
+    state.with_sys_mut(|sys| {
+        sys.database_manager.unset_database();
+    }).await;
+
     Ok("Disconnected".to_string())
 }
 
 #[tauri::command]
-pub async fn ping(state: State<'_, DatabaseManager>) -> Result<String, String> {
-    let mut current_manager = state.current_database.lock().await;
-    
-    if let Some(database) = current_manager.as_mut() {
-        let response = database.send_command("ping;").await?;
-        return serde_json::to_string(&response)
-                .map_err(|e| format!("Failed to be turned into json {}", e));
+pub async fn ping(state: State<'_, SystemManager>) -> Result<String, String> {
+    let mut sys = state.system_managers.lock().await;
+
+    if let Some(database) = sys.database_manager.current_database_mut() {
+        let response = database
+            .send_command("PING;")
+            .await
+            .map_err(|e| format!("Command failed: {e}"))?;
+
+        serde_json::to_string(&response)
+            .map_err(|e| format!("Failed to convert to json: {e}"))
+    } else {
+        Err("Not connected to the database".to_string())
     }
-    
-    Ok("Disconnected".to_string())
 }
 
