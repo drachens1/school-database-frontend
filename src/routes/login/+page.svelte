@@ -6,11 +6,13 @@
 <main class="center">
     <div class="login-container">
         <h1>Login</h1>
-        <input class="login-input" type="text" placeholder="Name...">
-        <input class="login-input" type="password" placeholder="Password...">
+        <form>
+            <input class="login-input" type="text" placeholder="Name...">
+            <input class="login-input" type="password" placeholder="Password...">
+        </form>
         <a href="#" class="forgot-password">Forgot password?</a>
         <div class="row">
-            <button class="hollow-btn">Sign up</button>
+            <a href="/signup"><button class="hollow-btn">Sign up</button></a>
             <button class="active-login-btn">Login</button>
         </div>
 

@@ -4,10 +4,12 @@
     --border-colour: #111;
     --secondary-bg-colour: #fff;
     --accent: cyan;
-    --accent-hover: cyan;
+    --accent-hover: pink;
+    --accent-click: red;
 }
 
 body {
+    max-width: 1980px;
     margin: 0;
     padding: 0;
     background-color: var(--bg-colour);
@@ -24,6 +26,12 @@ body {
   transform: translate(-50%, -50%);
 }
 
+.center-row {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
 .row {
     flex-direction: row;
 }
@@ -31,7 +39,7 @@ body {
 .login-container {
     background-color: var(--secondary-bg-colour);
     width: fit-content;
-    display: flex;
+    display: flex; 
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -44,9 +52,10 @@ body {
 }
 
 .login-input {
-    border: 1px solid var(--bg-colour);
+    border: 1px solid var(--border-colour);
     padding: 12px;
     border-radius: 12px;
+    width: 100%;
 }
 
 a {
@@ -61,8 +70,12 @@ button {
     border: none;
 }
 
-.button:hover {
+button:hover {
     background-color: var(--accent-hover);
+}
+
+button:active {
+    background-color: var(--accent-click);
 }
 
 .hollow-btn {
@@ -71,4 +84,112 @@ button {
     cursor: pointer;
     border: 1px solid var(--accent);
     background-color: rgba(0, 0, 0, 0);
+}
+
+.hollow-btn:hover {
+    border: 1px solid var(--accent-hover);
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.hollow-btn:active {
+    border: 1px solid var(--accent-click);
+    background-color: rgba(0, 0, 0, 0);
+}
+
+form input {
+    margin-top: 12px;
+}
+
+.home-btn {
+    margin-left: auto;
+    margin-right: 0;
+    background-color: var(--secondary-bg-colour);
+    border: 1px solid var(--border-colour);
+}
+
+.home-btn:hover {
+
+}
+
+.profile-btn {
+
+}
+
+.profile-btn:hover {    
+}
+
+.database-card {
+  background-color: var(--secondary-bg-colour);
+  border: 1px solid var(--border-colour);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s var(--fluid-ease), border-color 0.2s var(--fluid-ease);
+  position: relative;
+  cursor: pointer;
+}
+
+.database-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+  border-color: var(--accent);
+}
+
+.database-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.database-grid-container {
+    margin-top: 50px;
+    margin-left: 50px;
+    margin-right: 50px;
+}
+
+.profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.profiles-grid-container {
+    border: 1px dotted var(--border-colour);
+    border-radius: 12px;
+    margin-left: 12px;
+    margin-right: 12px;
+    padding: 12px;
+}
+
+.profile-card {
+  background-color: var(--secondary-bg-colour);
+  border: 1px solid var(--border-colour);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s var(--fluid-ease), border-color 0.2s var(--fluid-ease);
+  position: relative;
+  cursor: pointer;
+}
+
+.profile-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+  border-color: var(--accent);
+}
+
+.add {
+    font-size: 24px;
+}
+
+.text-align-left {
+    text-align: left;
+}
+
+.big-gap {
+    margin-top: 48px;
 }

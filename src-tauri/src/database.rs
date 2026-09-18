@@ -1,9 +1,11 @@
+use std::sync::Mutex;
+
 use school_database_common::command_response::CommandResponse;
 use tauri::State;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
-use tokio::sync::Mutex;
 
+use crate::accounts_manager::{Account, AccountId, AccountManager};
 use crate::command_response_parser::CommandResponseParser;
 
 #[derive(Default)]
@@ -11,10 +13,71 @@ pub struct DatabaseManager {
     pub current_database: Mutex<Option<Database>>
 }
 
+impl DatabaseManager {
+    pub fn with_current_database_or<T>(&self, f: impl FnOnce(&Database) -> T, r : impl FnOnce() -> T) -> T {
+        let current_db = self.current_database.lock().unwrap();
+        if let Some(db) = current_db.as_ref() {
+            f(db)
+        } else {
+            r()
+        }
+    }
+    
+    pub fn with_current_database_mut_or<T>(&self, f: impl FnOnce(&mut Database) -> T, r : impl FnOnce() -> T) -> T {
+        let mut current_db = self.current_database.lock().unwrap();
+        if let Some(db) = current_db.as_mut() {
+            f(db)
+        } else {
+            r()
+        }
+    }
+}
+
 pub struct Database {
     pub stream: TcpStream,
+    pub account: Option<AccountId>,
 }
 impl Database {
+    pub async fn try_new_login(&self, account: &Account) -> bool {
+        let res = self.send_command(&format!("AUTH USER \"{}\" WITH \"{}\";", account.name(), account.password())).await;
+        match res {
+            Ok(r) => r==CommandResponse::Authorised,
+            Err(e) => false,
+        }
+    }
+
+    pub async fn try_signup(&self, account: &Account) -> bool {
+        let res = self.send_command(&format!("CREATE USER \"{}\" WITH \"{}\";", account.name(), account.password())).await;
+        match res {
+            Ok(r) => r==CommandResponse::Authorised,
+            Err(e) => false,
+        }
+    }
+
+    pub async fn try_login(&self, account_manager: &AccountManager) -> bool {
+        if let Some(account_id) = &self.account && let Some(account) = account_manager.get_account(account_id) {
+            self.try_new_login(account).await
+        } else {
+            false
+        }
+    }
+
+    pub async fn disable(&self, account_name: &str) -> bool {
+        let res = self.send_command(&format!("DISABLE \"{}\";", account_name)).await;
+        match res {
+            Ok(r) => r==CommandResponse::Authorised,
+            Err(e) => false,
+        }
+    }
+
+    pub async fn enable(&self, account_name: &str) -> bool {
+        let res = self.send_command(&format!("ENABLE \"{}\";", account_name)).await;
+        match res {
+            Ok(r) => r==CommandResponse::Authorised,
+            Err(e) => false,
+        }
+    }
+
     pub async fn send_command(&mut self, command: &str) -> Result<CommandResponse, String> {
         self.stream.write(command.as_bytes()).await
             .map_err(|e| format!("Failed to write {}: {}", command, e))?;
@@ -43,34 +106,3 @@ impl Database {
     }
 }
 
-#[tauri::command]
-pub async fn connect_to_database(state: State<'_, DatabaseManager>) -> Result<String, String> {
-    let mut current_manager = state.current_database.lock().await;
-
-    if current_manager.is_none() {
-        *current_manager = Some(Database::connect().await.map_err(|e| format!("Failed to connect to database: {e}"))?)
-    }
-    Ok("Connected".to_string())
-}
-
-#[tauri::command]
-pub async fn disconnect_from_database(state: State<'_, DatabaseManager>) -> Result<String, String> {
-    let mut current_manager = state.current_database.lock().await;
-    
-    current_manager.take();
-    
-    Ok("Disconnected".to_string())
-}
-
-#[tauri::command]
-pub async fn ping(state: State<'_, DatabaseManager>) -> Result<String, String> {
-    let mut current_manager = state.current_database.lock().await;
-    
-    if let Some(database) = current_manager.as_mut() {
-        let response = database.send_command("ping;").await?;
-        return serde_json::to_string(&response)
-                .map_err(|e| format!("Failed to be turned into json {}", e));
-    }
-    
-    Ok("Disconnected".to_string())
-}

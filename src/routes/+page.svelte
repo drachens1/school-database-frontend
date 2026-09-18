@@ -43,6 +43,9 @@
   <button onclick={ping}>Ping</button>
 
   <a href="/login">Login</a>
+  <a href="/signup">Sign Up</a>
+  <a href="/connections">Connections</a>
+  <a href="/accounts">Accounts</a>
 </main>
 
 <style>

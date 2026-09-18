@@ -4,6 +4,11 @@ use crate::database::{connect_to_database, disconnect_from_database, ping};
 // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
 pub mod database;
 pub mod command_response_parser;
+pub mod accounts_manager;
+pub mod database_manager;
+pub mod system_manager;
+pub mod account_commands;
+pub mod database_commands;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
