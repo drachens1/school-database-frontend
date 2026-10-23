@@ -46,6 +46,8 @@
   <a href="/signup">Sign Up</a>
   <a href="/connections">Connections</a>
   <a href="/accounts">Accounts</a>
+  <a href="/tables">Tables</a>
+  <a href="/accountslogs">Account logs</a>
 </main>
 
 <style>

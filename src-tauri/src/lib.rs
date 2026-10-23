@@ -9,6 +9,7 @@ pub mod database_manager;
 pub mod system_manager;
 pub mod account_commands;
 pub mod database_commands;
+pub mod get_database_state;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {

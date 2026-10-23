@@ -6,6 +6,8 @@
     --accent: cyan;
     --accent-hover: pink;
     --accent-click: red;
+    --table-y: 0;
+    --table-x: 0;
 }
 
 body {
@@ -182,3 +184,45 @@ form input {
 .big-gap {
     margin-top: 48px;
 }
+
+.table-container {
+    position: absolute;
+    left: var(--table-x);
+    top: var(--table-y);
+    width: 200px;
+    height: 110px;
+}
+
+.table-body {
+    width: 200px;
+    height: 100px;
+    background: orange;
+}
+
+.table-header {
+    width: 200px;
+    height: 50px;
+    background: darkorange;
+}
+
+.table-header h2 {
+    margin: 0;
+    text-align: center;
+}
+
+.table-large {
+    margin: 100px;
+}
+
+.table-large-header {
+    width: 600px;
+    height: 75px;
+    background: darkorange;
+}
+
+.table-large-body {
+    width: 600px;
+    height: 325px;
+    background: orange;
+}
+
