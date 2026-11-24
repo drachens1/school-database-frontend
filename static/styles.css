@@ -8,6 +8,10 @@
     --accent-click: red;
     --table-y: 0;
     --table-x: 0;
+    --table-colour: #000;
+    --tables-background-width: 0;
+    --tables-background-height: 0;
+    --profile-card-colour: #D64D4D;
 }
 
 body {
@@ -142,35 +146,47 @@ form input {
 
 .profiles-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
   gap: 20px;
 }
 
 .profiles-grid-container {
-    border: 1px dotted var(--border-colour);
-    border-radius: 12px;
-    margin-left: 12px;
-    margin-right: 12px;
-    padding: 12px;
+  border: 2px dashed var(--border-colour);
+  border-radius: 12px;
 }
 
 .profile-card {
-  background-color: var(--secondary-bg-colour);
-  border: 1px solid var(--border-colour);
-  border-radius: 12px;
-  padding: 20px;
+  background-color: var(--profile-card-colour);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  padding-right: 4px;
+  margin-left: -24px;
+  padding-left: 36px;
   transition: transform 0.2s var(--fluid-ease), border-color 0.2s var(--fluid-ease);
   position: relative;
+  z-index: 1;
   cursor: pointer;
 }
 
-.profile-card:hover {
+.profile-card-circle {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--profile-card-colour);
+  position: relative;
+  z-index: 2;
+}
+
+.profile-card-container:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
   border-color: var(--accent);
+}
+
+.profile-card-container {
+    display: flex;
+    align-items: center;
+    padding: 12px;
 }
 
 .add {
@@ -196,13 +212,22 @@ form input {
 .table-body {
     width: 200px;
     height: 100px;
-    background: orange;
+    background: var(--table-colour);
 }
 
 .table-header {
     width: 200px;
     height: 50px;
-    background: darkorange;
+    background: color-mix(in oklab, var(--table-colour), black 10%);
+}
+
+.tables-background {
+    position: absolute;
+    background: color-mix(in oklab, var(--table-colour), white 30%);
+    width: var(--tables-background-width);
+    height: var(--tables-background-height);
+    left: var(--table-x);
+    top: var(--table-y);
 }
 
 .table-header h2 {
@@ -217,12 +242,20 @@ form input {
 .table-large-header {
     width: 600px;
     height: 75px;
-    background: darkorange;
+    background: color-mix(in oklab, var(--table-colour), black 10%);
 }
 
 .table-large-body {
     width: 600px;
     height: 325px;
-    background: orange;
+    background: var(--table-colour);
+}
+
+.table-large-background {
+    background: color-mix(in oklab, var(--table-colour), white 30%);
+}
+
+.tables-header {
+    margin-top: 0px;
 }
 
