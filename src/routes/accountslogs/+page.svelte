@@ -14,6 +14,5 @@
             <span>{log.command}</span>
             </div>
         {/each}
-
     {/if}
 {/if}
