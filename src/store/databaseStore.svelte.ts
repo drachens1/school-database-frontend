@@ -25,7 +25,20 @@ export class DatabaseStore {
             logs: [{ command:"ping;", time:"23:00" }, { command:"create table restuarant ( id INT PRIMARY KEY, cust_name VARCHAR );", time:"23:00" }]
         }
     ]);
-    databases = $state<Database[]>([]);
+    databases = $state<Database[]>([
+        {
+            name: "Users",
+            url: ""
+        },
+        {
+            name: "Customers",
+            url: ""
+        },
+        {
+            name: "Shows",
+            url: ""
+        }
+    ]);
     tableGroups = $state<TableGroup[]>([
         {
             name: "Customer Information",

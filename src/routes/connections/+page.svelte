@@ -2,9 +2,14 @@
     import { databaseStore } from "../../store/databaseStore.svelte";
 
     let databases = $state(databaseStore.databases);
+    let showAdd = $state(false);
 
     function openAddOverlay() {
+        showAdd = true;
+    }
 
+    function connect() {
+        showAdd = false;
     }
 </script>
 
@@ -24,9 +29,13 @@
             </button>
         </div>
     </div>
-    <div class="database-connect vertical">
-        <h1 class="center-row">Connect new database</h1>
-        <input class="center-row" placeholder="Url">
-        <button class="center-row">Connect</button>
-    </div>
+    {#if showAdd}
+        <div class="database-connect vertical"
+        role="dialog"
+        aria-modal="true">
+            <h1 class="center-row">Connect new database</h1>
+            <input class="center-row" placeholder="Url">
+            <button class="center-row" onclick={()=>connect()}>Connect</button>
+        </div>
+    {/if}
 </main>

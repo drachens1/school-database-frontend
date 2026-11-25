@@ -23,10 +23,6 @@ body {
     font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
-.vertical {
-    flex-direction: column;
-}
-
 .center {
   margin: 0;
   position: absolute;
@@ -152,14 +148,18 @@ form input {
 }
 
 .database-connect {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  gap: 12px;
+  background-color: var(--bg-colour, #1e1e1e);
   border: 2px dashed var(--border-colour);
   border-radius: 12px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.database-connect-btn {
-    
+  z-index: 100;
 }
 
 .profiles-grid {
