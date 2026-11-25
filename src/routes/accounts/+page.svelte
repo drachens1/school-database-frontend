@@ -1,5 +1,14 @@
 <script lang="ts">
+  import { goto } from "$app/navigation";
+  import { databaseStore } from "../../store/databaseStore.svelte";
+  import type { Account } from "../../types/accounts";
 
+  let accounts = $state<Account[]>(databaseStore.accounts)
+
+    function selectAccount(account: Account) {
+        databaseStore.looking_at_account = account;
+        goto('/accountslogs');
+    }
 </script>
 
 <main>
@@ -11,30 +20,17 @@
         </div>
 
         <div class="profiles-grid">
-            <div class="profile-card-container">
-                <div class="profile-card-circle"></div>
-                <div class="profile-card">
-                    <span>
-                        USERNAME
-                    </span>
-                </div>
-            </div>
-            <div class="profile-card-container">
-                <div class="profile-card-circle"></div>
-                <div class="profile-card">
-                    <span>
-                        USERNAME
-                    </span>
-                </div>
-            </div>
-            <div class="profile-card-container">
-                <div class="profile-card-circle"></div>
-                <div class="profile-card">
-                    <span>
-                        USERNAME
-                    </span>
-                </div>
-            </div>
+            {#each accounts as account}
+                <div class="profile-card-container"
+                    onclick={()=>selectAccount(account)}>
+                    <div class="profile-card-circle"></div>
+                    <div class="profile-card">
+                        <span>
+                            {account.name}
+                        </span>
+                    </div>
+                </div>      
+            {/each}
         </div>
     </div>
 </main>

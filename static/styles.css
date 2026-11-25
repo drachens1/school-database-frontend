@@ -23,6 +23,10 @@ body {
     font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
+.vertical {
+    flex-direction: column;
+}
+
 .center {
   margin: 0;
   position: absolute;
@@ -115,7 +119,7 @@ form input {
 
 .database-card {
   background-color: var(--secondary-bg-colour);
-  border: 1px solid var(--border-colour);
+  border: 2px dashed var(--border-colour);
   border-radius: 12px;
   padding: 20px;
   display: flex;
@@ -126,10 +130,13 @@ form input {
   cursor: pointer;
 }
 
+.databse-card-active {
+
+}
+
 .database-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
-  border-color: var(--accent);
 }
 
 .database-grid {
@@ -144,9 +151,20 @@ form input {
     margin-right: 50px;
 }
 
+.database-connect {
+  border: 2px dashed var(--border-colour);
+  border-radius: 12px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.database-connect-btn {
+    
+}
+
 .profiles-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
   gap: 20px;
 }
 
@@ -190,7 +208,7 @@ form input {
 }
 
 .add {
-    font-size: 24px;
+    font-size: 48px;
 }
 
 .text-align-left {

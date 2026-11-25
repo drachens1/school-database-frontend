@@ -2,6 +2,10 @@
     import { databaseStore } from "../../store/databaseStore.svelte";
 
     let databases = $state(databaseStore.databases);
+
+    function openAddOverlay() {
+
+    }
 </script>
 
 <main>
@@ -14,9 +18,15 @@
                     <span>{database.url}</span>
                 </div>
             {/each}
-            <button class="database-card">
-                <h3 class="center-row add">+</h3>
+            <button class="database-card"
+                onclick={openAddOverlay}>
+                <span class="center-row add">+</span>
             </button>
         </div>
+    </div>
+    <div class="database-connect vertical">
+        <h1 class="center-row">Connect new database</h1>
+        <input class="center-row" placeholder="Url">
+        <button class="center-row">Connect</button>
     </div>
 </main>

@@ -3,6 +3,28 @@ import type { Database } from "../types/database";
 import type { Table, TableGroup } from "../types/tables";
 
 export class DatabaseStore {
+    accounts = $state<Account[]>([
+        {
+            name: "Tom",
+            logs: [{ command:"ping;", time:"23:00" }, { command:"create table restuarant ( id INT PRIMARY KEY, cust_name VARCHAR );", time:"23:00" }]
+        },
+        {
+            name: "Tim",
+            logs: [{ command:"ping;", time:"23:00" }, { command:"create table restuarant ( id INT PRIMARY KEY, cust_name VARCHAR );", time:"23:00" }]
+        },
+        {
+            name: "Toe",
+            logs: [{ command:"ping;", time:"23:00" }, { command:"create table restuarant ( id INT PRIMARY KEY, cust_name VARCHAR );", time:"23:00" }]
+        },
+        {
+            name: "Tam",
+            logs: [{ command:"ping;", time:"23:00" }, { command:"create table restuarant ( id INT PRIMARY KEY, cust_name VARCHAR );", time:"23:00" }]
+        },
+        {
+            name: "Tomb",
+            logs: [{ command:"ping;", time:"23:00" }, { command:"create table restuarant ( id INT PRIMARY KEY, cust_name VARCHAR );", time:"23:00" }]
+        }
+    ]);
     databases = $state<Database[]>([]);
     tableGroups = $state<TableGroup[]>([
         {
@@ -54,7 +76,7 @@ export class DatabaseStore {
     selected_table_group = $state<TableGroup | null>(null);
     selected_table = $state<Table | null>(null);
     current_account = $state<Account | null>(null);
-    looking_at_account = $state<Account | null>({ name: "Bob", logs: [{ command:"ping;", time:"23:00" }, { command:"create table restuarant ( id INT PRIMARY KEY, cust_name VARCHAR );", time:"23:00" }] });
+    looking_at_account = $state<Account | null>(null);
 }
 
 export const databaseStore = new DatabaseStore();

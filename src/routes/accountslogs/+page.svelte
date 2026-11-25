@@ -7,12 +7,14 @@
 
 {#if looking_at_account}
     {#if looking_at_account.logs}
-        <h1>{looking_at_account.name}</h1>
-        {#each looking_at_account.logs as log}
-            <div class="log">
-            <span>{log.time}</span>
-            <span>{log.command}</span>
-            </div>
-        {/each}
+        <h1 class="center-row">{looking_at_account.name}</h1>
+        <div class="profiles-grid-container">
+            {#each looking_at_account.logs as log}
+                <div class="log">
+                    <span>{log.time}</span>
+                    <span>{log.command}</span>
+                </div>
+            {/each}
+        </div>
     {/if}
 {/if}
